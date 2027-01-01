@@ -1,0 +1,218 @@
+# E-Commerce Analytics Platform
+
+An end-to-end data analytics project designed to analyze e-commerce business operations, monitor sales performance, understand customer behaviour, and track inventory and order activities.
+
+The platform uses Python and Microsoft SQL Server for data processing and storage, with Streamlit and Plotly for interactive business intelligence dashboards.
+
+## Project Objectives
+
+- Analyze total sales and revenue performance.
+- Identify best-selling products and categories.
+- Understand customer purchasing behaviour.
+- Monitor inventory levels and stock movements.
+- Analyze order cancellations and returns.
+- Evaluate payment and shipment performance.
+- Analyze regional sales performance.
+- Validate database records and maintain data consistency.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Data processing and analytics |
+| Microsoft SQL Server | Relational database |
+| SQL | Data retrieval and analysis |
+| Pandas | Data manipulation |
+| Streamlit | Interactive dashboards |
+| Plotly | Data visualization |
+| PyODBC | Python–SQL Server connectivity |
+| Git & GitHub | Version control |
+
+## Project Architecture
+
+```text
+Ecommerce_Analytics_Platform/
+│
+├── Validation/
+│   └── validate_data.py
+│
+├── analytics/
+│   ├── cancellation_analysis.py
+│   ├── category_analysis.py
+│   ├── customer_analysis.py
+│   ├── inventory_analysis.py
+│   ├── order_analysis.py
+│   ├── payment_analysis.py
+│   ├── product_analysis.py
+│   ├── profit_analysis.py
+│   ├── regional_analysis.py
+│   ├── return_analysis.py
+│   ├── revenue_analysis.py
+│   └── time_analysis.py
+│
+├── database/
+│   └── db_connection.py
+│
+├── ingestion/
+│   ├── generate_orders.py
+│   └── insert_additional_data.sql
+│
+├── dashboards/
+│   ├── executive_dashboard.py
+│   ├── sales_dashboard.py
+│   ├── product_dashboard.py
+│   ├── customer_dashboard.py
+│   ├── inventory_dashboard.py
+│   └── operations_dashboard.py
+│
+├── app.py
+├── requirements.txt
+└── README.md
+```
+
+## Database Design
+
+The project uses Microsoft SQL Server as its relational database.
+
+The database contains the following tables:
+
+| Table | Description |
+|---|---|
+| customers | Customer information |
+| products | Product and pricing details |
+| orders | Customer order information |
+| order_items | Products associated with orders |
+| payments | Payment transaction records |
+| shipments | Shipment and delivery information |
+| returns | Product return information |
+| inventory | Inventory transaction records |
+
+Primary keys and foreign keys maintain relationships between the tables.
+
+## Analytics Modules
+
+The analytics layer contains separate Python modules for different business requirements.
+
+- **Revenue Analysis:** Calculates completed payment revenue.
+- **Profit Analysis:** Analyzes business profitability.
+- **Product Analysis:** Identifies best-selling products.
+- **Category Analysis:** Evaluates category-wise performance.
+- **Customer Analysis:** Studies customer purchasing behaviour.
+- **Order Analysis:** Analyzes order performance.
+- **Payment Analysis:** Evaluates payment statuses and methods.
+- **Inventory Analysis:** Monitors stock movements.
+- **Return Analysis:** Examines returned products.
+- **Cancellation Analysis:** Analyzes cancelled orders.
+- **Regional Analysis:** Evaluates regional performance.
+- **Time Analysis:** Studies sales trends over time.
+
+## Interactive Dashboards
+
+The application provides six dashboards:
+
+1. **Executive Dashboard** – Business KPIs and overall performance.
+2. **Sales Dashboard** – Revenue trends and payment analysis.
+3. **Product Dashboard** – Product and category performance.
+4. **Customer Dashboard** – Customer purchasing insights.
+5. **Inventory Dashboard** – Stock availability and inventory movements.
+6. **Operations Dashboard** – Orders, cancellations, returns and shipment performance.
+
+## Data Validation
+
+The project includes a dedicated data validation module.
+
+It performs the following checks:
+
+- Record count validation.
+- Missing value detection.
+- Duplicate record detection.
+- Foreign key validation.
+- Data consistency checks.
+- Business rule validation.
+
+Run the validation module using:
+
+```powershell
+python -m Validation.validate_data
+```
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+```powershell
+git clone https://github.com/devasothpavan/Ecommerce_Analytics_Platform.git
+```
+
+### 2. Navigate to the project directory
+
+```powershell
+cd Ecommerce_Analytics_Platform
+```
+
+### 3. Create a virtual environment
+
+```powershell
+python -m venv venv
+```
+
+### 4. Activate the virtual environment
+
+```powershell
+venv\Scripts\activate
+```
+
+### 5. Install dependencies
+
+```powershell
+pip install -r requirements.txt
+```
+
+### 6. Configure Microsoft SQL Server
+
+- Install and configure Microsoft SQL Server.
+- Create the `ecommerce_analytics` database.
+- Execute the project's SQL database setup script in SQL Server Management Studio.
+- Configure the connection details in `database/db_connection.py` to match your SQL Server instance.
+
+### 7. Run the application
+
+```powershell
+python -m streamlit run app.py
+```
+
+The Streamlit application will open in your browser.
+
+## Performance Optimization
+
+SQL query performance is evaluated using SQL Server execution statistics.
+
+The project includes nonclustered indexes on selected columns to support common query operations.
+
+Performance analysis considers:
+
+- Logical reads.
+- Physical reads.
+- CPU execution time.
+- Elapsed execution time.
+- Query execution plans.
+
+Indexes are evaluated based on query requirements rather than added unnecessarily.
+
+## Future Improvements
+
+- Cloud deployment.
+- Automated data ingestion.
+- Scheduled data refresh.
+- Enhanced monitoring and reporting.
+- Scalable database infrastructure.
+
+## Author
+
+**Pavan Devasoth**
+
+GitHub: https://github.com/devasothpavan
+
+---
+
+*This project demonstrates practical skills in SQL, Python, data analytics, data validation, database optimization and business intelligence dashboard development.*
